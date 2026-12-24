@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autos do Tribunal · #🚨denúncia</title>
+<meta name="description" content="Arquivo das denúncias do canal #🚨denúncia do servidor Tribunal.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%9A%A8%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilo.css">
+<script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.tema=t}catch(e){}</script>
+</head>
+<body>
+<a class="pular" href="#conteudo" id="pular">Ir para o conteúdo</a>
+<header class="barra">
+  <a class="marca" href="#inicio">Tribunal <span>arquivo</span></a>
+  <nav aria-label="Seções">
+    <a href="#processos">Processos</a>
+    <a href="#apensos">Apensos</a>
+    <a href="#provas">Provas</a>
+  </nav>
+  <button type="button" id="tema" class="botao-tema">Tema escuro</button>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <noscript><p class="aviso-js">Este arquivo precisa de JavaScript ligado para montar os autos.</p></noscript>
+
+  <div id="inicio">
+    <section class="capa" aria-labelledby="titulo-capa">
+      <p class="capa-canal">Canal <span class="canal">#🚨denúncia</span></p>
+      <h1 id="titulo-capa">Autos do <br>Tribunal</h1>
+      <p class="capa-periodo" id="periodo"></p>
+      <dl class="contagem" id="contagem"></dl>
+    </section>
+
+    <section class="destaque" id="destaque" aria-labelledby="titulo-destaque"></section>
+
+    <section class="secao" id="processos" aria-labelledby="titulo-processos" tabindex="-1">
+      <h2 id="titulo-processos">Processos</h2>
+      <form class="filtros" id="filtros" role="search">
+        <label class="campo campo-busca"><span>Buscar nas falas ou no título</span>
+          <input type="search" id="busca" autocomplete="off" placeholder="ex.: miojo"></label>
+        <label class="campo"><span>Parte</span><select id="parte"></select></label>
+        <label class="campo"><span>Situação</span><select id="situacao"></select></label>
+        <button type="button" class="botao" id="limpar">Limpar filtros</button>
+      </form>
+      <p class="resultado" id="resultado" role="status"></p>
+      <div id="lista"></div>
+      <div class="vazio" id="vazio" hidden>
+        <p class="vazio-titulo">Nada consta.</p>
+        <p>Nenhum processo combina com essa busca e esses filtros.</p>
+        <button type="button" class="botao" id="limpar-vazio">Limpar filtros</button>
+      </div>
+    </section>
+
+    <section class="secao" id="apensos" aria-labelledby="titulo-apensos" tabindex="-1">
+      <h2 id="titulo-apensos">Apensos</h2>
+      <p class="explica">Conversas do canal que não são denúncia.</p>
+      <ol class="linhas" id="lista-apensos"></ol>
+    </section>
+
+    <section class="secao" id="provas" aria-labelledby="titulo-provas" tabindex="-1">
+      <h2 id="titulo-provas">Folhas de prova</h2>
+      <p class="explica">Capturas do canal, em ordem. Toque para ampliar.</p>
+      <ol class="folhas" id="lista-folhas"></ol>
+    </section>
+  </div>
+
+  <article id="peca" tabindex="-1" hidden></article>
+</main>
+
+<footer class="rodape">
+  <p>Humor entre amigos, sem qualquer valor jurídico.</p>
+  <p>As falas são transcritas com a grafia original. Títulos, classes, situações, ementas e desfechos são redação do arquivo. Alguns nomes e trechos foram suprimidos.</p>
+</footer>
+
+<dialog id="visor" aria-labelledby="visor-titulo">
+  <div class="visor-topo">
+    <h2 id="visor-titulo"></h2>
+    <button type="button" class="botao" id="fechar">Fechar</button>
+  </div>
+  <div class="visor-palco" id="palco" tabindex="0"><img id="visor-img" alt="" width="435"></div>
+  <div class="visor-pe">
+    <button type="button" class="botao" id="anterior">Anterior</button>
+    <button type="button" class="botao" id="ampliar" aria-pressed="false">Ampliar</button>
+    <button type="button" class="botao" id="proxima">Próxima</button>
+  </div>
+</dialog>
+
+<script src="dados/autos-1.js"></script>
+<script src="dados/autos-2.js"></script>
+<script src="dados/autos-3.js"></script>
+<script src="dados/autos-4.js"></script>
+<script src="dados/leitor.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
