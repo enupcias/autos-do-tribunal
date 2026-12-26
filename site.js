@@ -3,7 +3,8 @@
   const { processos, apensos } = window.TRIBUNAL;
   const todos = [...processos, ...apensos];
   const $ = (s) => document.querySelector(s);
-  const TOTAL_FOLHAS = 26;
+  const TOTAL_FOLHAS = 30;
+  const FOLHA_LARGA = 27; // desta em diante as capturas são da janela larga do Discord
   const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -17,13 +18,15 @@
   const rota = (p) => (p.num[0] === 'A' ? '#apenso-' : '#processo-') + p.num;
   const chave = (d) => d.split('/').reverse().join('');
   const sobrio = (p) => p.num === '046';
+  const aberto = (p) => /^Aguardando/.test(p.situacao || '');
 
   // ---------- texto das falas: escapa primeiro, formata depois ----------
   const nomes = [...new Set([...todos.flatMap((p) => p.falas.map((f) => f.autor)), ...processos.flatMap((p) => [...p.autores, ...p.reus]), 'L I N U X'])]
     .sort((a, b) => b.length - a.length).map((n) => reEsc(esc(n)));
-  const marcas = new RegExp('\\*\\*([\\s\\S]+?)\\*\\*|(\\[[^\\]\\n]+\\])|(#🚨denúncia)|(@(?:' + nomes.join('|') + '|[\\p{L}\\p{N}_]+))', 'giu');
-  const formatar = (t) => esc(t).replace(marcas, (m, negrito, anexo, canal, mencao) => {
+  const marcas = new RegExp('\\*\\*([\\s\\S]+?)\\*\\*|\\*([^*\\n]+)\\*|(\\[[^\\]\\n]+\\])|(#🚨denúncia)|(@(?:' + nomes.join('|') + '|[\\p{L}\\p{N}_]+))', 'giu');
+  const formatar = (t) => esc(t).replace(marcas, (m, negrito, italico, anexo, canal, mencao) => {
     if (negrito) return '<strong>' + negrito + '</strong>';
+    if (italico) return '<em>' + italico + '</em>';
     if (anexo) return '<span class="anexo">' + anexo + '</span>';
     if (canal) return '<span class="canal-chip">' + canal + '</span>';
     return '<span class="mencao">' + mencao + '</span>';
@@ -49,21 +52,23 @@
     [maisReu[0], 'quem mais foi denunciado (' + maisReu[1] + ')', 'nome'],
   ].map(([v, r, c]) => `<div><dt>${esc(r)}</dt><dd class="${c || ''}">${esc(v)}</dd></div>`).join('');
 
-  const d = processos.find((p) => p.num === '047');
-  const soUm = processos.filter((p) => p.situacao === d.situacao).length === 1;
+  // em destaque: o processo aberto mais novo (ou o último) e o último julgamento
+  const d = porData.filter(aberto).pop() || porData[porData.length - 1];
+  const julgado = processos.find((p) => p.num === '047');
   $('#destaque').innerHTML = `
     <p><span class="carimbo urgente">${esc(d.situacao)}</span></p>
     <h2 id="titulo-destaque">${esc(d.titulo)}</h2>
-    <p class="partes">Processo ${d.num}${soUm ? ', o único à espera de julgamento' : ''}. ${esc(ligar(d.autores))} contra ${esc(ligar(d.reus))}, ${d.data}.</p>
+    <p class="partes">Processo ${d.num}. ${esc(ligar(d.autores))} contra ${esc(ligar(d.reus))}, ${d.data}.</p>
     <p class="cartorio">${esc(d.ementa)}</p>
-    <a class="botao cheio" href="#processo-047">Ler o processo ${d.num}</a>`;
+    <a class="botao cheio" href="${rota(d)}">Ler o processo ${d.num}</a>
+    ${julgado === d ? '' : `<p class="julgado"><b>Último julgamento:</b> <a href="${rota(julgado)}">${esc(julgado.titulo)}</a>. ${esc(julgado.desfecho.split('. ')[0])}.</p>`}`;
 
   // ---------- lista de processos ----------
   const linha = (p) => `<li class="linha" data-num="${p.num}"><a href="${rota(p)}">
     <span class="n">${p.num}</span>
     <span class="t">${esc(p.titulo)}</span>
     ${p.autores.length ? `<span class="p">${esc(ligar(p.autores))} contra ${esc(ligar(p.reus))}</span>` : `<span class="p">${p.falas.length} ${p.falas.length > 1 ? 'mensagens' : 'mensagem'}</span>`}
-    <span class="m"><span>${p.data}</span>${p.situacao ? `<span class="carimbo${p.num === '047' ? ' urgente' : ''}${sobrio(p) ? ' sobrio' : ''}">${esc(p.situacao)}</span>` : ''}</span>
+    <span class="m"><span>${p.data}</span>${p.situacao ? `<span class="carimbo${aberto(p) ? ' urgente' : ''}${sobrio(p) ? ' sobrio' : ''}">${esc(p.situacao)}</span>` : ''}</span>
     <span class="trecho" hidden></span></a></li>`;
 
   const anos = [...new Set(porData.map((p) => p.ano))];
@@ -78,7 +83,7 @@
   }).join('');
   $('#lista-apensos').innerHTML = apensos.map(linha).join('');
 
-  const botaoFolha = (n) => `<li><button type="button" class="folha-btn" data-folha="${n}" aria-label="Abrir a folha ${dois(n)}"><img src="folhas/fls-${dois(n)}.png" alt="" loading="lazy" width="435" height="1590"><span>fl. ${dois(n)}</span></button></li>`;
+  const botaoFolha = (n) => `<li><button type="button" class="folha-btn" data-folha="${n}"${n >= FOLHA_LARGA ? ' data-larga' : ''} aria-label="Abrir a folha ${dois(n)}"><img src="folhas/fls-${dois(n)}.png" alt="" loading="lazy" width="435" height="1590"><span>fl. ${dois(n)}</span></button></li>`;
   $('#lista-folhas').innerHTML = Array.from({ length: TOTAL_FOLHAS }, (_, i) => botaoFolha(i + 1)).join('');
 
   // ---------- busca e filtros ----------
@@ -130,10 +135,14 @@
   filtrar();
 
   // ---------- peça ----------
-  const papel047 = ['Denúncia', 'Defesa', 'Réplica', 'Convocação de testemunha', 'Depoimento', 'Segunda defesa', 'Aparte da testemunha', 'Pedido da defesa', 'Resposta da acusação'];
-  const quem047 = { LINUX: 'administrador', 'o rapsódia': 'testemunha', le: 'parte denunciada', Enupicas: 'denunciante' };
+  const PECAS = {
+    '047': ['Denúncia', 'Defesa', 'Réplica', 'Convocação de testemunha', 'Depoimento', 'Segunda defesa', 'Aparte da testemunha', 'Pedido da defesa', 'Resposta da acusação', 'Aviso de comparecimento', 'Depoimento da vítima', 'Chamamento das partes', 'Pedido de prazo', 'Sentença'],
+    '048': ['Denúncia', 'Resposta do denunciado', 'Despacho'],
+  };
+  const TERCEIROS = { LINUX: 'administrador', 'o rapsódia': 'testemunha', A4m: 'vítima' };
+  const papelDe = (p, nome) => (p.autores.includes(nome) ? 'denunciante' : p.reus.includes(nome) ? 'parte denunciada' : TERCEIROS[nome] || '');
   function transcricao(p) {
-    const pecas = p.num === '047';
+    const pecas = PECAS[p.num];
     const variosDias = new Set(p.falas.map((f) => f.dia)).size > 1;
     let dia = variosDias ? '' : p.data;
     let ultimo = null;
@@ -151,7 +160,7 @@
       if (pecas) {
         const acusa = p.autores.includes(f.autor);
         classe += acusa ? ' lado-a' : p.reus.includes(f.autor) ? ' lado-b' : ' lado-n';
-        topo = `<div class="quem"><h3 class="papel">${papel047[i] || 'Manifestação'}</h3></div><div class="quem"><b>${esc(f.autor)}</b><span>${quem047[f.autor] || ''}</span><time>${esc(f.hora)}</time></div>`;
+        topo = `<div class="quem"><h3 class="papel">${pecas[i] || 'Manifestação'}</h3></div><div class="quem"><b>${esc(f.autor)}</b><span>${papelDe(p, f.autor)}</span><time>${esc(f.hora)}</time></div>`;
       }
       return h + `<li class="${classe}">${topo}<div class="texto">${formatar(f.texto)}</div></li>`;
     });
@@ -169,7 +178,7 @@
       ? dado('Data', p.data)
       : dado('Classe', esc(p.classe)) + dado(p.autores.length > 1 ? 'Denunciantes' : 'Denunciante', esc(ligar(p.autores))) +
         dado(p.reus.length > 1 ? 'Denunciados' : 'Denunciado', esc(ligar(p.reus))) + dado('Data', p.data) +
-        dado('Situação', `<span class="carimbo${p.num === '047' ? ' urgente' : ''}${sobrio(p) ? ' sobrio' : ''}">${esc(p.situacao)}</span>`);
+        dado('Situação', `<span class="carimbo${aberto(p) ? ' urgente' : ''}${sobrio(p) ? ' sobrio' : ''}">${esc(p.situacao)}</span>`);
     const cartorio = (titulo, texto) => (texto ? `<section class="bloco"><h2>${titulo}</h2><p class="origem">Redação do arquivo, não é fala de ninguém.</p><div class="cartorio-bloco cartorio">${esc(texto)}</div></section>` : '');
     $('#peca').innerHTML = `${trilho}<div class="auto"><div class="auto-folha">
       <p class="numero">${apenso ? 'Apenso' : 'Processo'} ${p.num}</p>
@@ -194,6 +203,7 @@
     folha = n;
     $('#visor-titulo').textContent = `Folha ${dois(n)} de ${TOTAL_FOLHAS}`;
     $('#visor-img').src = `folhas/fls-${dois(n)}.png`;
+    palco.classList.toggle('larga', n >= FOLHA_LARGA);
     $('#visor-img').alt = `Captura de tela do canal, folha ${dois(n)}`;
     $('#anterior').disabled = n === 1;
     $('#proxima').disabled = n === TOTAL_FOLHAS;

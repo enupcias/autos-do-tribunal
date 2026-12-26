@@ -75,6 +75,7 @@ main{display:block;max-width:70rem;margin:0 auto;padding:0 1rem 3rem}
 .destaque h2{font-size:clamp(1.75rem,6vw,3rem);line-height:1;font-weight:850;font-stretch:72%;text-transform:uppercase;margin:.7rem 0}
 .destaque .partes{font-weight:700;margin-bottom:.6rem}
 .destaque .cartorio{max-width:62ch;margin-bottom:1rem}
+.destaque .julgado{max-width:62ch;margin-top:1.2rem;padding-top:.9rem;border-top:1px solid var(--linha)}
 .carimbo{display:inline-block;font:700 .9rem/1.2 var(--cartorio);text-transform:uppercase;color:var(--carimbo);border:2px solid currentColor;border-radius:3px;padding:.2rem .5rem}
 .carimbo.urgente{color:var(--urgente);border-style:double;border-width:4px;transform:rotate(-2deg)}
 .carimbo.sobrio{color:var(--tinta2);border-width:1px;text-transform:none;font-weight:400}
@@ -160,6 +161,7 @@ mark{background:var(--marcado);color:var(--marcado-tinta)}
 .folhas{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(6.5rem,1fr));gap:.75rem;margin-top:1rem}
 .folha-btn{display:block;width:100%;padding:0;background:var(--folha);border:1px solid var(--tinta2);border-radius:3px;cursor:pointer;color:var(--tinta)}
 .folha-btn img{display:block;width:100%;height:10rem;object-fit:cover;object-position:top}
+.folha-btn[data-larga] img{object-position:left top}
 .folha-btn span{display:block;padding:.35rem;font:700 .9rem var(--cartorio)}
 .auto .folhas{grid-template-columns:repeat(auto-fill,minmax(5.5rem,7rem))}
 .fls-texto{font-weight:700;margin-top:.2rem}
@@ -175,7 +177,9 @@ dialog::backdrop{background:rgba(5,8,7,.85)}
 .visor-pe .botao{flex:1}
 .visor-palco{flex:1;min-height:0;overflow:auto;background:#1a1a1e;text-align:center}
 .visor-palco img{display:inline-block;width:100%;max-width:435px;height:auto;vertical-align:top;cursor:zoom-in}
+.visor-palco.larga img{max-width:1260px}
 .visor-palco.ampliado img{width:870px;max-width:none;cursor:zoom-out}
+.visor-palco.larga.ampliado img{width:1260px}
 html:has(dialog[open]){overflow:hidden}
 
 @media (min-width:48rem){
