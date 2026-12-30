@@ -3,7 +3,7 @@
   const { processos, apensos } = window.TRIBUNAL;
   const todos = [...processos, ...apensos];
   const $ = (s) => document.querySelector(s);
-  const TOTAL_FOLHAS = 30;
+  const TOTAL_FOLHAS = 32;
   const FOLHA_LARGA = 27; // desta em diante as capturas são da janela larga do Discord
   const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
@@ -23,7 +23,7 @@
   // ---------- texto das falas: escapa primeiro, formata depois ----------
   const nomes = [...new Set([...todos.flatMap((p) => p.falas.map((f) => f.autor)), ...processos.flatMap((p) => [...p.autores, ...p.reus]), 'L I N U X'])]
     .sort((a, b) => b.length - a.length).map((n) => reEsc(esc(n)));
-  const marcas = new RegExp('\\*\\*([\\s\\S]+?)\\*\\*|\\*([^*\\n]+)\\*|(\\[[^\\]\\n]+\\])|(#🚨denúncia)|(@(?:' + nomes.join('|') + '|[\\p{L}\\p{N}_]+))', 'giu');
+  const marcas = new RegExp('\\*\\*([\\s\\S]+?)\\*\\*|\\*([^*\\n]+)\\*|(\\[[^\\]\\n]+\\])|(#(?:🚨|⚖️┇)denúncia)|(@(?:' + nomes.join('|') + '|[\\p{L}\\p{N}_]+))', 'giu');
   const formatar = (t) => esc(t).replace(marcas, (m, negrito, italico, anexo, canal, mencao) => {
     if (negrito) return '<strong>' + negrito + '</strong>';
     if (italico) return '<em>' + italico + '</em>';
@@ -137,7 +137,9 @@
   // ---------- peça ----------
   const PECAS = {
     '047': ['Denúncia', 'Defesa', 'Réplica', 'Convocação de testemunha', 'Depoimento', 'Segunda defesa', 'Aparte da testemunha', 'Pedido da defesa', 'Resposta da acusação', 'Aviso de comparecimento', 'Depoimento da vítima', 'Chamamento das partes', 'Pedido de prazo', 'Sentença'],
-    '048': ['Denúncia', 'Resposta do denunciado', 'Despacho'],
+    '048': ['Denúncia', 'Resposta do denunciado', 'Despacho', 'Agradecimento da denunciante', 'Elogio ao despacho', 'Complemento do elogio'],
+    '049': ['Denúncia', 'Aparte', 'Destaque do pedido', 'Reação do denunciado', 'Manifestação do denunciado', 'Comentário', 'Alegações finais'],
+    '050': ['Denúncia', 'Defesa'],
   };
   const TERCEIROS = { LINUX: 'administrador', 'o rapsódia': 'testemunha', A4m: 'vítima' };
   const papelDe = (p, nome) => (p.autores.includes(nome) ? 'denunciante' : p.reus.includes(nome) ? 'parte denunciada' : TERCEIROS[nome] || '');

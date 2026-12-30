@@ -1,4 +1,4 @@
-// Autos 047 e 048 e autos apensos (conversas do canal que não são denúncia; numeração A1..A9).
+// Autos 047 a 050 e autos apensos (conversas do canal que não são denúncia; numeração A1..A9).
 (window.AUTOS = window.AUTOS || []).push(String.raw`
 # 047 | Do tráfico de tenébrios
 classe: Processo nº 047/TENÉBRIO
@@ -31,14 +31,50 @@ classe: Processo nº 048/NITRO
 autor: le
 reu: o rapsódia
 data: 25/12/2026
-folhas: 28, 30
+folhas: 28, 30, 31
 situacao: Aguardando manifestação
-desfecho: O administrador considerou a denúncia uma manobra para desviar o foco dos tenébrios e manteve a condenação do processo 047. Concedeu habeas corpus preventivo ao amigo e intimou o rapsódia a esclarecer se ele realmente banca o Nitro. Aguarda-se a resposta.
+desfecho: O administrador considerou a denúncia uma manobra para desviar o foco dos tenébrios e manteve a condenação do processo 047. Concedeu habeas corpus preventivo ao amigo e intimou o rapsódia a esclarecer se ele realmente banca o Nitro. A denunciante agradeceu o "alta qualidade". Até 29/12/2026, o intimado não respondeu.
 ementa: Omissão em convidar para o servidor um amigo supostamente rico, que poderia pagar o Nitro. A denunciante, já ré no processo 047, assina pelo Departamento de Justiça e Inclusão. O denunciado resistiu em uma linha.
 --
 le|21:10|Venho apresentar denúncia contra o indivíduo @rapsódia , em razão da omissão injustificável em convidar um cidadão de características tão singulares quanto indispensáveis à composição deste recinto.¶¶I — DOS FATOS¶¶O acusado deliberadamente deixou de convidar um amigo gay, nordestino, católico, ex-gordo e supostamente rico, privando o servidor de uma personalidade de inestimável valor cultural, religioso, econômico e social.¶¶II — DO AGRAVANTE¶¶Ressalta-se que a exclusão de um indivíduo com tamanha diversidade de atributos constitui um atentado à pluralidade e à convivência democrática do servidor.¶¶III — DOS REQUERIMENTOS¶¶Diante do exposto, solicito:¶¶Convocação imediata do referido cidadão;¶¶Retratação pública do acusado;¶¶Reconhecimento da importância estratégica de se possuir um suposto rico entre os membros.¶¶Não se pode construir uma comunidade sólida excluindo justamente aquele que poderia pagar o Nitro.¶¶Atenciosamente,¶¶Departamento de Justiça e Inclusão ⚖️
 o rapsódia|21:11|JAMAIS PEGARÃO MEU NORDESTINO
 LINUX|22:14|**⚖️ DESPACHO — PROCESSO Nº 048/NITRO**¶**Parte autora:** @le **| Acusado:** @rapsódia¶¶Este Tribunal reconhece que a denúncia das 21:10 é uma manobra diversionista de alta qualidade para desviar o foco dos tenébrios. A condenação do Processo 047 segue mantida.¶¶**Contudo**, o interesse financeiro deste servidor é prioridade suprema. Portanto:¶• Fica concedido *habeas corpus* preventivo ao cidadão nordestino supostamente rico — ninguém será confiscado à força;¶• @rapsódia fica intimado a esclarecer se o referido amigo realmente banca o Nitro ou se é apenas mais uma lenda jurídica igual à organização paramilitar.¶¶Aguardo manifestação nos autos. 💸🔨
+@@26/12/2026
+le|12:28|alta qualidade é ? rs. obrigada
+@@28/12/2026
+Sam001|14:31|caramba eu vi isso hoje,parabens linux
+Sam001|14:31|ficou do caraleo
+
+# 049 | Das saudades de denunciar
+classe: Processo nº 049/SAUDADES
+autor: Enupicas
+reu: LINUX
+data: 28/12/2026
+folhas: 31
+situacao: Crítica acolhida
+desfecho: Não houve sentença. O administrador, réu e juiz da própria causa, riu nos autos e reconheceu a crítica como válida.
+ementa: Saudades demasiadas de denunciar o administrador. À falta de instância superior, o denunciante pede que o acusado julgue a si mesmo com imparcialidade. A le destacou o pedido, e o denunciante encerrou com elogio à própria obra.
+--
+Enupicas|20:00|PROCESSO Nº 049/SAUDADES¶Venho aki apresentar a minha denuncia formal contra @LINUX por motivos na qual encontro-me em estado de demasiadas saudades de denuncia-lo, situação que vem me causando profundo abalo emocional e comprometendo a minha tranquilidade neste recinto¶Diante da impossibilidade de recorrer a uma instância superior, uma vez que o vossa excelência e o acusado e ocupa o topo da hierarquia judiciaria solicito que Vossa Excelência  julgue a si mesmo de forma imparcial usando a razoalidade
+le|20:21|KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+le|20:21|julgue a si mesmo de forma imparcial
+LINUX|20:28|KKKKKKKKKKKKKKKKK
+LINUX|20:29|achei uma critica valida tá, retrata bem a realidade, foi assim com o xandão julgando o caso em que ele estava sendo investigado
+le|20:30|matheus trazendo a critica sobre a atual situação do stf 👏🏻
+Enupicas|20:34|Eu sou um genio em denuncias
+
+# 050 | Da traição por falta de denúncia
+classe: Processo nº 050/TRAIÇÃO
+autor: Enupicas
+reu: Sam001
+data: 29/12/2026
+folhas: 32
+situacao: Aguardando julgamento
+desfecho: Ainda sem decisão. A acusação pede julgamento sem punições injustificadas; a defesa pede o arquivamento e a punição do denunciante.
+ementa: O denunciante percebeu que nunca havia denunciado Sam001, chamou a omissão de traição e a reparou com esta denúncia. O denunciado alega calúnia e sustenta que, se houve omissão, o culpado é quem deixou de denunciar.
+--
+Enupicas|22:17|PROCESSO Nº 050/TRAIÇÃO¶Venho aki, por meio desta, apresentar minha #⚖️┇denúncia formal contra o indivíduo conhecido como Peça De Lego 2550c01, vulgo @Sam001 , em razão de uma série de acontecimentos que, após minuciosa análise e profunda reflexão por parte deste denunciante, revelaram uma situação de natureza extremamente LASTIMÁVEL.¶¶Durante toda a minha ilustre trajetória neste recinto, dedicando-me incansavelmente à exposição das mais inaceitáveis situações e deploráveis ocorrências deste servidor, sempre prezei pela apresentação de denúncias fundamentadas, pautadas em uma razoabilidade praticamente inquestionável e devidamente acompanhadas de suas respectivas justificativas.¶¶Entretanto, após uma análise mais aprofundada de minha conduta, identifiquei uma falha de proporções verdadeiramente ESCANDALOSAS: ao longo de toda a minha trajetória investigativa, apresentei denúncias contra inúmeros indivíduos deste recinto, porém, inexplicavelmente, deixei de incluir em meus registros o estimado @sam001.¶¶Tal omissão, além de representar uma grave quebra de isonomia perante os demais denunciados, configura uma situação de evidente TRAIÇÃO, uma vez que, ao poupar justamente sua pessoa, acabei por traí-lo de maneira indireta, privando-o do mesmo tratamento jurídico e investigativo concedido aos demais integrantes deste servidor.¶¶Diante disso, considero meu dever moral e institucional reparar tamanha injustiça, submetendo-o, finalmente, ao devido processo de denúncia.¶¶Por fim, solicito que o estimado magistrado @LINUX x proceda com o devido julgamento, mantendo a imparcialidade, a razoabilidade e, sobretudo, evitando a aplicação de punições injustificadas.¶¶Que a justiça seja feita, ainda que, desta vez, ela recaia sobre um dos meus próprios aliados.
+Sam001|22:29|@LINUX a acusação por parte desse individuo é pura manobra repletas de calunias,se ele realmente não em denunciou em nenhum momento,ELE seria o culpado,onde ja se viu não acusar um individuo de pele escura como eu?dito isso espero que meu processo seja arquivado e o @Enupicas seja devidamente punido.
 
 # A1 | Vigilância no canal
 data: 24/08/2024

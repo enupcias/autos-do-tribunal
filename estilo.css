@@ -179,7 +179,7 @@ dialog::backdrop{background:rgba(5,8,7,.85)}
 .visor-palco img{display:inline-block;width:100%;max-width:435px;height:auto;vertical-align:top;cursor:zoom-in}
 .visor-palco.larga img{max-width:1260px}
 .visor-palco.ampliado img{width:870px;max-width:none;cursor:zoom-out}
-.visor-palco.larga.ampliado img{width:1260px}
+.visor-palco.larga.ampliado img{width:auto;max-width:none}
 html:has(dialog[open]){overflow:hidden}
 
 @media (min-width:48rem){
